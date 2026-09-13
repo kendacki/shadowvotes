@@ -5,21 +5,21 @@
   "homepage": "https://shadowvotesapp.vercel.app",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "dev:vite": "vite",
-    "build": "next build",
+    "dev": "node init && next dev",
+    "dev:vite": "node init && vite",
+    "build": "node init && next build",
     "prebuild": "node scripts/check-open-dao-build.mjs",
-    "build:vite": "tsc -p src/tsconfig.json --noEmit && vite build",
+    "build:vite": "node init && tsc -p src/tsconfig.json --noEmit && vite build",
     "preview": "next start",
     "preview:vite": "vite preview",
-    "start": "next start",
+    "start": "node init && next start",
     "compile:contract": "node scripts/compact-compile.mjs",
     "zkir:copy": "node -e \"const fs=require('fs');const path=require('path');const d=path.join('build','zkir');const a=path.join(d,'vote.zkir');const b=path.join(d,'vote.bzkir');if(fs.existsSync(a)&&!fs.existsSync(b))fs.copyFileSync(a,b);\"",
     "zk:public": "node scripts/copy-zk-to-public.mjs",
     "deploy": "tsx scripts/deploy.ts",
     "setup": "node scripts/setup.mjs",
     "setup:check": "node scripts/setup.mjs --check",
-    "start-proof-server": "node scripts/start-proof-server.mjs"
+    "start-proof-server": "node init && node scripts/start-proof-server.mjs"
   },
   "dependencies": {
     "@midnight-ntwrk/compact-js": "^2.5.0",
