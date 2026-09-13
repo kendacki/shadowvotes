@@ -20,7 +20,6 @@ next-env.d.ts
 # -----------------------------------------------------------------------------
 # Environment Variables (CRITICAL SECRECY)
 # -----------------------------------------------------------------------------
-.env
 .env*.local
 !.env.example
 *.pem
@@ -58,3 +57,4 @@ branch_structure.json
 .cursor/
 .cursorignore
 .cursor/**
+config.bat
